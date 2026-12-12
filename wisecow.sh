@@ -17,7 +17,9 @@ handleRequest() {
 	mod=`fortune`
 
 cat <<EOF > $RSPFILE
-HTTP/1.1 200
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Connection: close
 
 
 <pre>`cowsay $mod`</pre>
