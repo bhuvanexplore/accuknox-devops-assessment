@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+README.md
+docs/
+k8s/
+gitops/
+scripts/
+tests/
+.venv/
+__pycache__/
+*.log
+*.pem
+*.key
+*.crt
+response

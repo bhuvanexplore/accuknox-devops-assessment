@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and certificates
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.p12
+secrets/
+certs/
+kubeconfig
+
+# Runtime files
+*.log
+response
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
