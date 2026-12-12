@@ -35,7 +35,7 @@ spec:
 
       containers:
         - name: wisecow
-          image: ghcr.io/bhuvanexplore/accuknox-devops-assessment@sha256:c91f439fe0a6c0743209c16fb63782eaf087b862550500e62f638c3596d775e2
+          image: ghcr.io/bhuvanexplore/accuknox-devops-assessment@sha256:52f9108b0c6ecca6a7db5d3c681595d401b50425e4fd1feb455d8d3234b93bfe
           imagePullPolicy: IfNotPresent
 
           ports:
