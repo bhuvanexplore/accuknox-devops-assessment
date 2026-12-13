@@ -312,3 +312,21 @@ The original Apache 2.0 license is retained.
 
 Containerization, Kubernetes configuration, CI/CD,
 GitOps and TLS implementation: Bhuvaneshwar C.
+
+## Implementation Evidence
+
+### Automated CI/CD Pipeline
+
+![CI/CD Pipeline](docs/screenshots/01-ci-cd-pipeline.png)
+
+### Argo CD Application Dashboard
+
+![Argo CD Dashboard](docs/screenshots/02-argocd-dashboard.png)
+
+### Kubernetes Deployment Verification
+
+![Deployment Verification](docs/screenshots/03-deployment-verification.png)
+
+### TLS and HTTPS Verification
+
+![TLS Verification](docs/screenshots/04-tls-verification.png)
