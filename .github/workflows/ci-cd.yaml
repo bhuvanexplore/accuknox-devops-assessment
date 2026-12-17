@@ -13,14 +13,14 @@ permissions:
 jobs:
   build-test-publish:
     name: Build, Test and Publish
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       image_ref: ${{ steps.publish.outputs.image_ref }}
 
     steps:
       - name: Checkout source code
-        uses: actions/checkout@v6
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           persist-credentials: false
 
@@ -29,11 +29,17 @@ jobs:
           echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
       - name: Validate Bash syntax
-        run: bash -n wisecow.sh
+        run: |
+          bash -n wisecow.sh
+          bash -n scripts/generate_tls.sh
+          bash -n scripts/scan_image.sh
+
+      - name: Validate Kubernetes manifest rendering
+        run: kubectl kustomize k8s/ > "$RUNNER_TEMP/wisecow-rendered.yaml"
 
       - name: Build Docker image
         run: |
-          docker build \
+          docker build --pull \
             --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
             -t "$IMAGE:$GITHUB_SHA" .
 
@@ -61,6 +67,9 @@ jobs:
           USER_ID=$(docker exec wisecow-ci id -u)
           test "$USER_ID" -ne 0
           echo "Container runs as UID $USER_ID"
+
+      - name: Trivy vulnerability security gate
+        run: bash scripts/scan_image.sh "$IMAGE:$GITHUB_SHA"
 
       - name: Login to GitHub Container Registry
         env:
@@ -104,7 +113,7 @@ jobs:
 
     steps:
       - name: Checkout source code
-        uses: actions/checkout@v6
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
 
       - name: Update Kubernetes image
         env:

@@ -330,3 +330,41 @@ GitOps and TLS implementation: Bhuvaneshwar C.
 ### TLS and HTTPS Verification
 
 ![TLS Verification](docs/screenshots/04-tls-verification.png)
+
+## DevSecOps Security Gate
+
+The CI pipeline scans the built container image using a
+digest-pinned Trivy scanner before publishing to GHCR.
+
+The policy blocks all critical findings and high-severity
+findings with available fixes. Unfixed high-severity findings
+are reported without suppression and require ongoing review.
+
+### Vulnerability assessment
+
+| Image | High | Critical |
+|---|---:|---:|
+| Debian 12 original baseline | 30 | 1 |
+| Debian 13 patched candidate | 51 | 0 |
+
+At the time of testing, the Debian 13 candidate had no
+critical findings and no high-severity findings with
+available fixes. Both security gates passed.
+
+These results are point-in-time observations, not a guarantee
+that the image is vulnerability-free.
+
+### Additional controls
+
+- GitHub Actions checkout pinned to a full commit SHA.
+- Trivy container pinned to an immutable image digest.
+- Kubernetes manifest rendering validated in CI.
+- Full HIGH and CRITICAL findings retained in workflow logs.
+- Scanner runs without access to the Docker socket.
+
+Run the security gate locally:
+
+\`\`\`bash
+docker build --pull -t wisecow:local .
+bash scripts/scan_image.sh wisecow:local
+\`\`\`
