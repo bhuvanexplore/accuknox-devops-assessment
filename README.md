@@ -24,7 +24,8 @@ flowchart TD
     A[Developer] -->|Git push| B[GitHub Repository]
     B --> C[GitHub Actions]
     C --> D[Build and Smoke Test]
-    D --> E[GitHub Container Registry]
+    D --> S[Trivy Security Gate]
+    S --> E[GitHub Container Registry]
     E --> F[Update Image Digest in Git]
     F --> B
 
@@ -81,7 +82,8 @@ flowchart TD
 │   ├── middleware.yaml
 │   └── kustomization.yaml
 ├── scripts/
-│   └── generate_tls.sh
+│   ├── generate_tls.sh
+│   └── scan_image.sh
 ├── Dockerfile
 ├── .dockerignore
 ├── .gitignore
@@ -201,7 +203,8 @@ and supports manual workflow dispatch.
 3. Start a temporary test container.
 4. Perform an HTTP smoke test.
 5. Verify non-root container execution.
-6. Publish the image to GHCR with a commit SHA tag.
+6. Scan the image with Trivy and enforce vulnerability gates.
+7. Publish the image to GHCR with a commit SHA tag.
 
 ### Continuous Deployment
 
@@ -364,7 +367,23 @@ that the image is vulnerability-free.
 
 Run the security gate locally:
 
-\`\`\`bash
+```bash
 docker build --pull -t wisecow:local .
 bash scripts/scan_image.sh wisecow:local
-\`\`\`
+```
+
+## Pod Recovery Verification
+
+A running Wisecow pod was deliberately deleted.
+Kubernetes automatically created a replacement,
+restoring the deployment to two healthy replicas.
+
+All five subsequent HTTPS requests returned HTTP 200.
+A transient HTTP 502 was observed during earlier verification;
+the recovery test does not establish zero downtime.
+
+[Successful DevSecOps workflow](https://github.com/bhuvanexplore/accuknox-devops-assessment/actions/runs/50167299297)
+
+## Related Assessment
+
+[Problem Statement 2 — S3 Backup and Log Analysis](https://github.com/bhuvanexplore/accuknox-devops-scripts)
